@@ -1,0 +1,494 @@
+/* iOS Black Theme - Professional Space UI */
+
+:root {
+  /* iOS Black Theme Colors */
+  --ios-black: #000000;
+  --ios-gray-900: #0a0a0a;
+  --ios-gray-800: #1a1a1a;
+  --ios-gray-700: #2a2a2a;
+  --ios-gray-600: #3a3a3a;
+  --ios-gray-500: #4a4a4a;
+  --ios-gray-400: #6a6a6a;
+  --ios-gray-300: #8a8a8a;
+  --ios-gray-200: #aaaaaa;
+  --ios-gray-100: #d0d0d0;
+  --ios-white: #ffffff;
+
+  /* iOS Accent Colors */
+  --ios-blue: #007AFF;
+  --ios-green: #34C759;
+  --ios-red: #FF3B30;
+  --ios-orange: #FF9500;
+  --ios-yellow: #FFCC00;
+  --ios-purple: #AF52DE;
+  --ios-pink: #FF2D92;
+  --ios-cyan: #32D74B;
+
+  /* Space Theme Colors */
+  --space-blue: #1E3A8A;
+  --space-purple: #6366F1;
+  --space-cyan: #06B6D4;
+  --space-pink: #EC4899;
+  --space-amber: #F59E0B;
+
+  /* Glass Morphism */
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-blur: blur(20px);
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.4);
+  --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.5);
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+}
+
+/* Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, 
+    var(--ios-black) 0%, 
+    var(--ios-gray-900) 50%, 
+    var(--ios-black) 100%
+  );
+  color: var(--ios-white);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* iOS Glass Card Component */
+.ios-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-lg);
+  transition: all 0.3s ease;
+}
+
+.ios-card:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-xl);
+}
+
+/* iOS Button Styles */
+.ios-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: var(--radius-lg);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.ios-btn-primary {
+  background: var(--ios-blue);
+  color: white;
+}
+
+.ios-btn-primary:hover {
+  background: #0056CC;
+  box-shadow: 0 4px 12px rgba(0, 122, 255, 0.3);
+}
+
+.ios-btn-secondary {
+  background: var(--glass-bg);
+  color: var(--ios-white);
+  border: 1px solid var(--glass-border);
+}
+
+.ios-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.ios-btn-danger {
+  background: var(--ios-red);
+  color: white;
+}
+
+.ios-btn-danger:hover {
+  background: #D70015;
+}
+
+.ios-btn-success {
+  background: var(--ios-green);
+  color: white;
+}
+
+.ios-btn-success:hover {
+  background: #248A3D;
+}
+
+/* iOS Navigation */
+.ios-nav {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--glass-border);
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.ios-nav-brand {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ios-white);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ios-nav-links {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.ios-nav-link {
+  color: var(--ios-gray-200);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-md);
+  transition: all 0.2s ease;
+}
+
+.ios-nav-link:hover {
+  color: var(--ios-white);
+  background: var(--glass-bg);
+}
+
+.ios-nav-link.active {
+  color: var(--ios-blue);
+  background: rgba(0, 122, 255, 0.1);
+}
+
+/* iOS Sidebar */
+.ios-sidebar {
+  background: var(--glass-bg);
+  border-right: 1px solid var(--glass-border);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  width: 280px;
+  height: 100vh;
+  padding: 2rem 1.5rem;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 900;
+  overflow-y: auto;
+}
+
+.ios-sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  color: var(--ios-gray-200);
+  text-decoration: none;
+  margin-bottom: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.ios-sidebar-item:hover {
+  color: var(--ios-white);
+  background: var(--glass-bg);
+  transform: translateX(4px);
+}
+
+.ios-sidebar-item.active {
+  color: var(--ios-blue);
+  background: rgba(0, 122, 255, 0.1);
+}
+
+/* iOS Status Badges */
+.ios-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-xl);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ios-badge-success {
+  background: rgba(52, 199, 89, 0.2);
+  color: var(--ios-green);
+  border: 1px solid rgba(52, 199, 89, 0.3);
+}
+
+.ios-badge-warning {
+  background: rgba(255, 149, 0, 0.2);
+  color: var(--ios-orange);
+  border: 1px solid rgba(255, 149, 0, 0.3);
+}
+
+.ios-badge-danger {
+  background: rgba(255, 59, 48, 0.2);
+  color: var(--ios-red);
+  border: 1px solid rgba(255, 59, 48, 0.3);
+}
+
+.ios-badge-info {
+  background: rgba(0, 122, 255, 0.2);
+  color: var(--ios-blue);
+  border: 1px solid rgba(0, 122, 255, 0.3);
+}
+
+/* iOS Input Fields */
+.ios-input {
+  width: 100%;
+  padding: 1rem;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  background: var(--glass-bg);
+  color: var(--ios-white);
+  font-family: inherit;
+  font-size: 1rem;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  transition: all 0.2s ease;
+}
+
+.ios-input::placeholder {
+  color: var(--ios-gray-400);
+}
+
+.ios-input:focus {
+  outline: none;
+  border-color: var(--ios-blue);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.1);
+}
+
+/* iOS Progress Bars */
+.ios-progress {
+  width: 100%;
+  height: 4px;
+  background: var(--ios-gray-700);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+.ios-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--ios-blue), var(--ios-cyan));
+  border-radius: var(--radius-xl);
+  transition: width 0.3s ease;
+}
+
+/* iOS Loading Spinner */
+.ios-spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--ios-gray-600);
+  border-radius: 50%;
+  border-top-color: var(--ios-blue);
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* iOS Metrics Cards */
+.ios-metric-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.ios-metric-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--ios-white);
+  margin-bottom: 0.5rem;
+}
+
+.ios-metric-label {
+  font-size: 0.875rem;
+  color: var(--ios-gray-300);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* iOS Alert Styles */
+.ios-alert {
+  padding: 1rem 1.5rem;
+  border-radius: var(--radius-md);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-left: 4px solid;
+}
+
+.ios-alert-info {
+  background: rgba(0, 122, 255, 0.1);
+  border-color: var(--ios-blue);
+  color: var(--ios-blue);
+}
+
+.ios-alert-success {
+  background: rgba(52, 199, 89, 0.1);
+  border-color: var(--ios-green);
+  color: var(--ios-green);
+}
+
+.ios-alert-warning {
+  background: rgba(255, 149, 0, 0.1);
+  border-color: var(--ios-orange);
+  color: var(--ios-orange);
+}
+
+.ios-alert-danger {
+  background: rgba(255, 59, 48, 0.1);
+  border-color: var(--ios-red);
+  color: var(--ios-red);
+}
+
+/* iOS Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ios-gray-800);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ios-gray-600);
+  border-radius: var(--radius-xl);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ios-gray-500);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ios-fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .ios-sidebar {
+    width: 100%;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+  
+  .ios-sidebar.open {
+    transform: translateX(0);
+  }
+  
+  .ios-card {
+    padding: 1rem;
+    margin: 0.5rem;
+  }
+  
+  .ios-nav {
+    padding: 1rem;
+  }
+}
+
+/* Utility Classes */
+.ios-text-center { text-align: center; }
+.ios-text-left { text-align: left; }
+.ios-text-right { text-align: right; }
+
+.ios-mb-1 { margin-bottom: 0.25rem; }
+.ios-mb-2 { margin-bottom: 0.5rem; }
+.ios-mb-3 { margin-bottom: 0.75rem; }
+.ios-mb-4 { margin-bottom: 1rem; }
+.ios-mb-6 { margin-bottom: 1.5rem; }
+.ios-mb-8 { margin-bottom: 2rem; }
+
+.ios-mt-1 { margin-top: 0.25rem; }
+.ios-mt-2 { margin-top: 0.5rem; }
+.ios-mt-3 { margin-top: 0.75rem; }
+.ios-mt-4 { margin-top: 1rem; }
+.ios-mt-6 { margin-top: 1.5rem; }
+.ios-mt-8 { margin-top: 2rem; }
+
+.ios-p-1 { padding: 0.25rem; }
+.ios-p-2 { padding: 0.5rem; }
+.ios-p-3 { padding: 0.75rem; }
+.ios-p-4 { padding: 1rem; }
+.ios-p-6 { padding: 1.5rem; }
+.ios-p-8 { padding: 2rem; }
+
+.ios-flex { display: flex; }
+.ios-flex-col { flex-direction: column; }
+.ios-items-center { align-items: center; }
+.ios-justify-center { justify-content: center; }
+.ios-justify-between { justify-content: space-between; }
+.ios-gap-2 { gap: 0.5rem; }
+.ios-gap-4 { gap: 1rem; }
+.ios-gap-6 { gap: 1.5rem; }
+
+.ios-w-full { width: 100%; }
+.ios-h-full { height: 100%; }
+.ios-min-h-screen { min-height: 100vh; }
+
+.ios-font-bold { font-weight: 700; }
+.ios-font-semibold { font-weight: 600; }
+.ios-font-medium { font-weight: 500; }
+
+.ios-text-sm { font-size: 0.875rem; }
+.ios-text-lg { font-size: 1.125rem; }
+.ios-text-xl { font-size: 1.25rem; }
+.ios-text-2xl { font-size: 1.5rem; }
+.ios-text-3xl { font-size: 1.875rem; }

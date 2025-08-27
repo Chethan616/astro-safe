@@ -1,0 +1,126 @@
+🌌 Cursor Prompt – AstroSafe Website (No Firebase)
+
+Title: Build AstroSafe Website (React + Vite + CesiumJS + Three.js + Spline, No Firebase)
+
+---
+
+🛠 Project Setup
+
+1. Create new project:
+npm create vite@latest astro-safe --template react
+cd astro-safe
+npm install
+
+2. Install dependencies:
+npm install cesium three @react-three/fiber @react-three/drei tailwindcss postcss autoprefixer
+npx tailwindcss init -p
+
+3. Configure Tailwind (tailwind.config.js):
+export default {
+  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+  theme: { extend: {} },
+  plugins: [],
+};
+
+4. Configure Vite (vite.config.js) for Cesium:
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import cesium from 'vite-plugin-cesium'
+
+export default defineConfig({
+  plugins: [react(), cesium()]
+})
+
+---
+
+📂 Project Structure
+
+astro-safe/
+│── public/
+│   └── assets/           # logos, icons, static images
+│── src/
+│   ├── components/       # Navbar, Sidebar, Cards, Widgets
+│   ├── pages/            # Landing, Dashboard, Weather, Missions, Education
+│   ├── cesium/           # CesiumJS globe setup
+│   ├── three/            # Three.js custom 3D scenes
+│   ├── spline/           # Embedded Spline components
+│   ├── services/         # API integrations (NASA, NOAA, ESA, Space-Track)
+│   ├── styles/           # Tailwind configs
+│   ├── App.jsx
+│   └── main.jsx
+
+---
+
+🎨 Pages & Features
+
+1. Landing Page (Spline + React)
+- Hero section with Spline embed (react-spline or iframe).
+- Animated satellite or orbit model.
+- CTA → “Explore Dashboard.”
+
+2. Dashboard (Cesium + Widgets)
+- CesiumJS Globe with:
+  - Real-time ISS position.
+  - Few tracked satellites (TLE data).
+  - Orbital debris (color-coded risk).
+- Sidebar Widgets:
+  - Space weather overview.
+  - Quick launch tracker preview.
+
+3. Space Weather Page
+- Fetch space weather from NOAA + NASA APIs.
+- Display solar storms, geomagnetic alerts.
+- Use Three.js particles for solar winds animation.
+
+4. Mission & Launch Tracker
+- Timeline of upcoming launches (SpaceX, ISRO, NASA APIs).
+- Optional 3D rocket animation (Three.js).
+
+5. Education Page
+- Interactive 3D satellite/rocket model (GLTF loader in Three.js).
+- Infographics & articles about debris risks, safety.
+
+---
+
+🔗 API Integrations
+
+- NASA Open APIs → space weather, missions.
+- NOAA SWPC APIs → solar storms, geomagnetic alerts.
+- ESA / Space-Track.org → TLE datasets for satellites & debris.
+
+All handled inside /src/services/. Example:
+
+// src/services/spaceWeather.js
+export async function fetchSpaceWeather() {
+  const res = await fetch("https://services.swpc.noaa.gov/json/alerts.json");
+  return res.json();
+}
+
+---
+
+✅ Development Roadmap
+
+Phase 1 (MVP Website)
+- Landing page (Spline).
+- Dashboard: Cesium globe + ISS.
+- Space weather widget (basic API fetch).
+
+Phase 2
+- Full debris datasets on globe.
+- Mission & launch tracker page.
+
+Phase 3
+- AI-powered collision path predictions.
+- Gamified educational simulations.
+
+---
+
+🚀 Action for Cursor
+
+👉 Generate the following:
+- App.jsx with React Router for pages (Landing, Dashboard, Weather, Missions, Education).
+- A Navbar + Sidebar layout (Tailwind + ShadCN style).
+- Landing page with Spline embed.
+- Dashboard with CesiumJS globe + placeholder sidebar widgets.
+- A service function in services/spaceWeather.js to fetch data from NOAA.
+- Basic pages for Weather, Missions, Education with placeholders.
